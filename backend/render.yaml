@@ -1,0 +1,35 @@
+# Render.com Blueprint
+# This file configures automatic deployment on Render
+
+services:
+  - type: web
+    name: meetspace-api
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: SUPER_ADMIN_NAME
+        value: Hubba Gamer
+      - key: SUPER_ADMIN_EMAIL
+        value: hubbagamer2010@gmail.com
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false

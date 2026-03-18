@@ -1,0 +1,8 @@
+# MeetSpace Robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemaps
+Sitemap: https://meetspace.com/sitemap.xml
